@@ -426,3 +426,11 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# FieHaven
+.env
+**/.env
+**/target/
+
+# Ignore all VS Code workspace settings
+.vscode/

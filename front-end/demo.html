@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FieHaven shared parts demo</title>
+  <meta name="claude:search" content="A demo page for the FieHaven rental website, with gentle scroll and mouse animations. It shows the shared navigation bar, footer, buttons, property cards, status tags and form fields on a cream background with forest green and terracotta.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <style>
+    /* Only for this demo page */
+    section { margin-top: 56px; }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .form-card { max-width: 560px; }
+  </style>
+</head>
+<body data-page="home">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <h1>Shared parts demo</h1>
+      <p>This is a test page, not a page of the site. Everything below comes from the shared files. The homes are samples.</p>
+
+      <p>Click <strong>Log in</strong> or <strong>Sign up</strong> at the top right to see the bar change. To go back, open the round profile menu and click <strong>Log out</strong>.</p>
+
+      <section>
+        <h2>Buttons</h2>
+        <p>All three lift when you point at them. The first one is magnetic, so it follows your mouse a little.</p>
+        <div class="row">
+          <a class="button button-main magnetic" href="#">Find my home</a>
+          <a class="button" href="#">Explore all spaces</a>
+          <a class="button button-light" href="#">Keep as rented</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cards and tags</h2>
+        <p>The cards fade in as you scroll, then lean towards your mouse.</p>
+        <div class="card-grid">
+          <article class="card tilt reveal">
+            <img class="card-photo" src="images/sample-house.svg" alt="Drawing of a house">
+            <div class="card-body">
+              <span class="tag tag-green">Available</span>
+              <h3>The Ayeduase Executive Court</h3>
+              <p class="caption">Ayeduase · Apartment · 2 beds</p>
+              <strong>GHS 1,850 / month</strong>
+            </div>
+          </article>
+          <article class="card tilt reveal">
+            <img class="card-photo" src="images/sample-house.svg" alt="Drawing of a house">
+            <div class="card-body">
+              <span class="tag tag-terracotta">Rented</span>
+              <h3>Kentinkrono Olive Residence</h3>
+              <p class="caption">Kentinkrono · Apartment · 2 beds</p>
+              <strong>GHS 1,650 / month</strong>
+            </div>
+          </article>
+          <article class="card tilt reveal">
+            <img class="card-photo" src="images/sample-house.svg" alt="Drawing of a house">
+            <div class="card-body">
+              <span class="tag tag-gold">Pending</span>
+              <h3>Kotei Serene 3-Bedroom House</h3>
+              <p class="caption">Kotei · House · 3 beds</p>
+              <strong>GHS 2,500 / month</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Form fields</h2>
+        <form class="card card-body form-card reveal" id="demo-form">
+          <div class="field">
+            <label for="title">Property title</label>
+            <input id="title" type="text" placeholder="e.g. Executive 2-Bedroom Apartment">
+          </div>
+          <div class="field">
+            <label for="area">Area</label>
+            <select id="area">
+              <option>Ayeduase</option>
+              <option>Kotei</option>
+              <option>Bomso</option>
+              <option>Boadi</option>
+              <option>Kentinkrono</option>
+            </select>
+          </div>
+          <button class="button button-main" type="submit">Save</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/effects.js"></script>
+  <script>
+    // Only for this demo: Log in, Sign up and Log out just switch the bar
+    function showAs(isLoggedIn) {
+      user.isLoggedIn = isLoggedIn;
+      drawHeader();
+      drawFooter();
+    }
+
+    // The other pages don't exist yet, so links don't leave this page.
+    // Instead, the link you click is marked as the current page.
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      event.preventDefault();
+
+      if (link.matches(".log-out")) return showAs(false);
+      if (link.matches(".sign-up") || link.textContent === "Log in") return showAs(true);
+
+      if (link.closest(".nav-menu")) {
+        const browseMenu = link.closest(".browse-menu");
+        const clicked = browseMenu ? browseMenu.querySelector("a") : link;
+        siteHeader.querySelector('[aria-current="page"]')?.removeAttribute("aria-current");
+        clicked.setAttribute("aria-current", "page");
+      }
+    });
+    document.getElementById("demo-form").addEventListener("submit", event => event.preventDefault());
+  </script>
+</body>
+</html>

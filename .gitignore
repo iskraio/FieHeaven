@@ -431,6 +431,6 @@ FodyWeavers.xsd
 .env
 **/.env
 **/target/
-
+**/keys/
 # Ignore all VS Code workspace settings
 .vscode/

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Properties &amp; Rentals · FieHeaven</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body data-page="my-properties">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container">
+      <div class="page-top">
+        <div>
+          <h1>My Properties &amp; Rentals</h1>
+          <p>Your homes, the people renting them, and the homes you rent.</p>
+        </div>
+        <a class="button button-main" id="list-button" href="add-property.html">List a property</a>
+      </div>
+
+      <!-- Only shown when the subscription has ended (js/my-properties.js) -->
+      <p class="info-box" id="subscription-note" hidden>
+        <strong>Your subscription has ended.</strong>
+        You can still edit your homes and see your rentals here.
+        To browse or list new homes, <a href="subscribe.html">renew for GHS 20</a>.
+      </p>
+
+      <section class="page-section" id="homes" aria-labelledby="homes-title">
+        <h2 id="homes-title">My homes</h2>
+        <div class="card-grid" id="property-grid"></div>
+      </section>
+
+      <section class="page-section" id="renting-out" aria-labelledby="renting-out-title">
+        <h2 id="renting-out-title">Homes I rent out</h2>
+        <p class="caption">You see the tenant's real name and number once they confirm.</p>
+        <ul class="rental-list" id="renting-out-list"></ul>
+      </section>
+
+      <section class="page-section" id="renting" aria-labelledby="renting-title">
+        <h2 id="renting-title">Homes I rent</h2>
+        <ul class="rental-list" id="renting-list"></ul>
+      </section>
+
+      <p class="sample-note">
+        These homes and people are samples, saved only in this browser.
+        To try <strong>Mark as rented</strong>, use a sample tenant number such as 020 111 2223 or 027 788 9900.
+        <button class="link-button" type="button" id="reset-data">Reset the sample data</button>
+      </p>
+    </div>
+  </main>
+
+  <!-- The window that opens from "Mark as rented" -->
+  <dialog class="dialog" id="rent-dialog" aria-labelledby="rent-title">
+    <form id="rent-form" novalidate>
+      <h2 id="rent-title">Mark as rented</h2>
+      <p class="caption" id="rent-property"></p>
+      <p>Do this after you have met the tenant and agreed on the rent. They will get a message and have 24 hours to confirm.</p>
+
+      <div class="field">
+        <label for="tenant-name">Tenant's full name</label>
+        <input id="tenant-name" type="text" maxlength="100" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="tenant-phone">Tenant's phone number</label>
+        <input id="tenant-phone" type="tel" inputmode="tel" placeholder="024 123 4567" autocomplete="off" required>
+        <span class="field-help">The number they used to sign up to FieHeaven. It is used to find their account.</span>
+      </div>
+      <div class="field">
+        <label for="lease-end">Lease ends on</label>
+        <input id="lease-end" type="date" required>
+      </div>
+
+      <p class="form-error" id="rent-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button class="button button-light" type="button" id="rent-cancel">Cancel</button>
+        <button class="button button-main" type="submit">Send to tenant</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/my-properties.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

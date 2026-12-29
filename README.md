@@ -1,7 +1,7 @@
-# FieHaven --- AI Project Guide
+# FieHeaven --- AI Project Guide
 
 > **Purpose:** This document gives an AI assistant the context and
-> working rules it needs to help any FieHaven team member understand,
+> working rules it needs to help any FieHeaven team member understand,
 > build, debug, explain, or improve the project.
 >
 > Upload this file at the beginning of a conversation with an AI
@@ -10,9 +10,9 @@
 
 ------------------------------------------------------------------------
 
-## 1. What is FieHaven?
+## 1. What is FieHeaven?
 
-FieHaven is a property-rental web platform designed to make house
+FieHeaven is a property-rental web platform designed to make house
 hunting in Ghana more direct and transparent by reducing dependence on
 rental agents and middlemen.
 
@@ -25,7 +25,7 @@ Paying agency commissions, sometimes around 10% of the rent.
 
 ### The solution
 
-FieHaven provides a platform where users with an active subscription
+FieHeaven provides a platform where users with an active subscription
 can: - Browse available property listings. - View exact property map
 pins. - View Ghana Post GPS digital addresses. - See property photos and
 details. - Contact property owners directly. - List and manage their own
@@ -33,7 +33,7 @@ properties.
 
 **Business model:** GHS 20 for 30 days of access.
 
-**Important:** FieHaven does not collect or process rent payments.
+**Important:** FieHeaven does not collect or process rent payments.
 Property inspections, negotiations, and rent payments take place
 directly between the owner and tenant (for example, cash, Mobile Money,
 or bank transfer).
@@ -49,7 +49,7 @@ requirements and the code they already have.
 ### 2.1 First understand the task
 
 Before writing code: 1. Identify what the team member is trying to
-accomplish. 2. Check which part of FieHaven the task belongs to:
+accomplish. 2. Check which part of FieHeaven the task belongs to:
 frontend, backend, database, authentication, subscriptions, properties,
 rentals, notifications, or another area. 3. Ask for the relevant
 existing files or code if they have not been provided and are necessary.
@@ -128,7 +128,7 @@ Do not make up missing business rules.
 
 ### 3.1 One unified account
 
-FieHaven has one unified user account structure. There are no separate
+FieHeaven has one unified user account structure. There are no separate
 tenant and landlord signup modes.
 
 Any registered user can: - Browse available properties when their
@@ -143,7 +143,7 @@ A user can be an owner in one rental and a tenant in another.
 Documented requirements: - Phone numbers must be unique. - Phone numbers
 must be verified during signup using an SMS code. - Store phone numbers
 in normalized Ghana international format, such as `+233240000000`. - The
-phone number is used to match a tenant to their FieHaven account when an
+phone number is used to match a tenant to their FieHeaven account when an
 owner records a rental.
 
 Do not match accounts using a tenant's name. The phone number is the
@@ -284,7 +284,7 @@ a URL, request body, or property ID.
 
 ## 6. Rental workflow --- important business logic
 
-FieHaven does not process rent payments. The rental agreement is
+FieHeaven does not process rent payments. The rental agreement is
 arranged directly between the owner and tenant.
 
 The platform records and confirms the rental.
@@ -292,7 +292,7 @@ The platform records and confirms the rental.
 ### Step 1: In-person agreement
 
 The owner and tenant: - Meet in person. - Inspect the property. - Agree
-on the rental terms. - Handle rent payment directly, outside FieHaven.
+on the rental terms. - Handle rent payment directly, outside FieHeaven.
 
 ### Step 2: Owner records the rental
 
@@ -575,7 +575,7 @@ AI assistant must not quietly make these decisions.
 11. **Rental conflicts:** Can a property have more than one pending
     rental request at a time?
 12. **Unmatched tenant phone:** What should happen if the owner enters a
-    phone number that has no FieHaven account? The documentation
+    phone number that has no FieHeaven account? The documentation
     describes matching an existing account but does not fully define
     this case.
 
@@ -587,7 +587,7 @@ team member instead of guessing.
 ## 12. Notes about the source documentation
 
 The original source is titled **"Property Rental Platform --- System &
-Database Documentation (FieHaven website)"** and is nine pages long.
+Database Documentation (FieHeaven website)"** and is nine pages long.
 
 A few details should be checked against the original document and the
 team's implementation:
@@ -619,38 +619,38 @@ describe the goal in ordinary language.
 
 ### Example prompts
 
-**Build a feature** \> I am working on FieHaven. Read the README first.
+**Build a feature** \> I am working on FieHeaven. Read the README first.
 I need help building the property listing form. Please inspect the code
 I provide, explain what needs to be done, and guide me step by step.
 Follow the four-image and map-pin requirements.
 
-**Understand a feature** \> Explain how the FieHaven rental confirmation
+**Understand a feature** \> Explain how the FieHeaven rental confirmation
 process works. I am a beginner, so explain the steps and which database
 tables are involved.
 
-**Fix an error** \> I am working on FieHaven. Here is my code and the
+**Fix an error** \> I am working on FieHeaven. Here is my code and the
 error message. Explain what is causing the error, identify the file that
 needs changing, and show me the safest fix without breaking other
 features.
 
-**Work on the database** \> Based on the FieHaven README, help me
+**Work on the database** \> Based on the FieHeaven README, help me
 implement the subscriptions table and its relationship with users. First
 inspect my existing database setup and do not assume a database engine.
 
-**Work on the frontend** \> Help me design the FieHaven property details
+**Work on the frontend** \> Help me design the FieHeaven property details
 page. Follow the documented property fields and subscription access
 rules. Use the frontend framework already in my project.
 
-**Review code** \> Review this code for FieHaven. Explain what it does,
+**Review code** \> Review this code for FieHeaven. Explain what it does,
 identify bugs or missing validation, and check whether it follows the
 documented business rules.
 
 **Learn what a teammate built** \> My teammate gave me this file.
-Explain its purpose, how it connects to the rest of FieHaven, and what I
+Explain its purpose, how it connects to the rest of FieHeaven, and what I
 should know before editing it.
 
 **Implement a task from scratch** \> I do not know how to implement this
-FieHaven feature. Teach me from the beginning. Break it into small
+FieHeaven feature. Teach me from the beginning. Break it into small
 steps, show me the code, tell me where to put it, and explain how to
 test it.
 
@@ -658,7 +658,7 @@ test it.
 
 ## 14. Instructions to the AI --- final reminder
 
-You are assisting with **FieHaven, a Ghana-focused property rental
+You are assisting with **FieHeaven, a Ghana-focused property rental
 platform**.
 
 Always: 1. Use this README as the documented source of project
@@ -675,5 +675,5 @@ Ask only the necessary clarification questions. 10. Help the student
 understand the work rather than making them blindly copy code.
 
 **The goal is not just to produce code. The goal is to help every team
-member contribute to the same FieHaven project without misunderstanding
+member contribute to the same FieHeaven project without misunderstanding
 its requirements or damaging the work of others.**

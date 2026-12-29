@@ -1,4 +1,4 @@
-// FieHaven navigation bar and footer.
+// FieHeaven navigation bar and footer.
 // They are written once here, so a change in this file shows on every page.
 //
 // Each page needs:
@@ -77,7 +77,7 @@ function loggedOutLinks() {
 // stays visible on small screens when the other links are inside the menu.
 function loggedInLinks() {
   const plan = user.isSubscribed
-    ? `<span class="tag tag-green">FieHaven Pro</span>`
+    ? `<span class="tag tag-green">FieHeaven Pro</span>`
     : `<span class="tag tag-terracotta">Free plan</span>`;
 
   return `
@@ -121,7 +121,7 @@ function bell() {
 function drawHeader() {
   siteHeader.innerHTML = `
     <div class="container nav-bar">
-      <a class="logo" href="index.html" aria-label="FieHaven home">FieHaven<span>.</span></a>
+      <a class="logo" href="index.html" aria-label="FieHeaven home">FieHeaven<span>.</span></a>
 
       <nav class="nav-menu" id="nav-menu" aria-label="Main">
         ${mainLinks()}
@@ -151,7 +151,7 @@ function drawFooter() {
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="logo" href="index.html" aria-label="FieHaven home">FieHaven<span>.</span></a>
+          <a class="logo" href="index.html" aria-label="FieHeaven home">FieHeaven<span>.</span></a>
           <p>Good spaces. New beginnings across Kumasi &amp; Ghana.</p>
         </div>
         <nav class="footer-links" aria-label="Footer">
@@ -162,8 +162,8 @@ function drawFooter() {
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>&copy; ${new Date().getFullYear()} FieHaven Ghana. All rights reserved.</p>
-        <p>Rent is always paid directly to the owner, never through FieHaven.</p>
+        <p>&copy; ${new Date().getFullYear()} FieHeaven Ghana. All rights reserved.</p>
+        <p>Rent is always paid directly to the owner, never through FieHeaven.</p>
       </div>
     </div>`;
 }

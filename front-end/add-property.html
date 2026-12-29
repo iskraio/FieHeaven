@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List a property · FieHeaven</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- Leaflet: the free map library used for the map pin -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/owner.css">
+</head>
+<body data-page="add-property">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container narrow">
+      <div class="page-top">
+        <div>
+          <h1 id="page-title">List a property</h1>
+          <p id="page-intro">Add your home so people with a FieHeaven subscription can find it.</p>
+        </div>
+        <a class="button button-light" href="my-properties.html">Back to My Properties</a>
+      </div>
+
+      <!-- Shown instead of the form when it can't be used (js/add-property.js) -->
+      <div class="info-box" id="blocked-box" hidden></div>
+
+      <form id="property-form" novalidate>
+
+        <section class="card card-body form-section" id="photos" aria-labelledby="photos-title">
+          <h2 id="photos-title">Photos</h2>
+          <p class="caption">Add at least 4 photos, PNG or JPG. The first photo is the cover people see first.
+            Use the arrows to change the order.</p>
+
+          <ul class="photo-grid" id="photo-grid"></ul>
+
+          <label class="photo-add" for="photo-input">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Add photos
+          </label>
+          <input class="visually-hidden" id="photo-input" type="file" accept="image/png,image/jpeg" multiple>
+          <p class="caption" id="photo-count" aria-live="polite"></p>
+        </section>
+
+        <section class="card card-body form-section" aria-labelledby="details-title">
+          <h2 id="details-title">About the home</h2>
+
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" type="text" maxlength="100" placeholder="e.g. Executive 2-Bedroom Apartment">
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" rows="5" maxlength="2000"
+                      placeholder="Amenities, water and electricity, and house rules"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="property-type">Type of home</label>
+              <select id="property-type"></select>
+            </div>
+            <div class="field">
+              <label for="bedrooms">Bedrooms</label>
+              <input id="bedrooms" type="number" min="0" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="bathrooms">Bathrooms</label>
+              <input id="bathrooms" type="number" min="0" step="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="price">Rent (GHS)</label>
+              <input id="price" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 1500">
+            </div>
+            <div class="field">
+              <label for="price-per">Paid per</label>
+              <select id="price-per">
+                <option value="month">Month</option>
+                <option value="year">Year</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-body form-section" aria-labelledby="location-title">
+          <h2 id="location-title">Location</h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="area">Area</label>
+              <input id="area" type="text" list="area-list" maxlength="60" placeholder="e.g. Ayeduase">
+              <datalist id="area-list"></datalist>
+            </div>
+            <div class="field">
+              <label for="ghana-post-gps">Ghana Post GPS address</label>
+              <input id="ghana-post-gps" type="text" maxlength="12" placeholder="AK-039-5028" autocapitalize="characters">
+            </div>
+          </div>
+
+          <p class="field-label">Map pin</p>
+          <p class="caption">Click the map where the home is, or drag the pin. Standing at the home? Use your location.</p>
+          <div class="map" id="map"></div>
+
+          <div class="field-row map-numbers">
+            <div class="field">
+              <label for="latitude">Latitude</label>
+              <input id="latitude" type="number" step="any" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="longitude">Longitude</label>
+              <input id="longitude" type="number" step="any" inputmode="decimal">
+            </div>
+            <button class="button button-light button-small" type="button" id="use-location">Use my location</button>
+          </div>
+        </section>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+
+        <div class="form-buttons">
+          <a class="button button-light" href="my-properties.html">Cancel</a>
+          <button class="button button-main" type="submit" id="save-button">Publish listing</button>
+        </div>
+      </form>
+
+      <p class="sample-note">
+        This page saves to sample data in this browser. Photos are made smaller before saving so they fit.
+        <button class="link-button" type="button" id="reset-data">Reset the sample data</button>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/add-property.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

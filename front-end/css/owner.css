@@ -1,0 +1,453 @@
+/* Styles for the owner pages: My Properties & Rentals, and Notifications.
+   Uses the colours and sizes from shared.css, so link that file first.
+   1. Page layout   2. Small extras   3. Rentals list
+   4. Mark as rented window           5. Notifications   6. Pop-up message */
+
+
+/* 1. PAGE LAYOUT */
+.page-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 32px;
+}
+.page-top p { margin: 0; color: var(--text-soft); }
+
+.page-section { margin-top: 56px; }
+.page-section > .caption { margin-top: -8px; }
+
+.narrow { max-width: 880px; }
+
+/* The yellow box shown when the subscription has ended */
+.info-box {
+  margin: 0;
+  padding: 16px 20px;
+  background: var(--gold-light);
+  border: 1px solid #EAD7A6;
+  border-radius: 18px;
+  color: #5C3E00;
+}
+
+.sample-note {
+  margin: 64px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* 2. SMALL EXTRAS */
+.button-small {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.price {
+  margin: 4px 0 8px;
+  font-weight: 600;
+}
+
+.tag-grey { background: var(--sage); color: var(--text-soft); }
+
+.time-left { color: #7A5200; font-weight: 600; }
+
+/* A button that looks like a link */
+.link-button {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--terracotta);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.empty {
+  margin: 0;
+  padding: 32px;
+  background: var(--white);
+  border: 1px dashed var(--line);
+  border-radius: var(--card-radius);
+  color: var(--text-soft);
+  text-align: center;
+}
+.card-grid .empty { grid-column: 1 / -1; }
+
+/* Hidden on screen, but read out by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* 3. RENTALS LIST */
+.rental-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Photo, details, then buttons, side by side */
+.rental {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px 16px 16px;
+}
+.rental img {
+  width: 96px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.rental h3 { margin-bottom: 4px; font-size: 18px; }
+.rental p  { margin: 0; }
+.rental .card-actions { margin-top: 0; }
+
+@media (max-width: 700px) {
+  .rental { grid-template-columns: 64px 1fr; gap: 14px; padding: 16px; }
+  .rental img { width: 64px; align-self: start; }
+  .rental .card-actions { grid-column: 1 / -1; }   /* buttons go under */
+}
+
+
+/* 4. MARK AS RENTED WINDOW */
+.dialog {
+  width: min(520px, calc(100% - 32px));
+  padding: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  color: var(--forest);
+  box-shadow: 0 24px 48px rgba(43, 58, 46, 0.2);
+}
+.dialog::backdrop { background: rgba(43, 58, 46, 0.45); }
+.dialog form { padding: 28px; }
+.dialog h2 { margin-bottom: 4px; }
+
+.field-help {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form-error {
+  min-height: 1.6em;
+  margin: 0 0 12px;
+  color: var(--terracotta-dark);
+  font-weight: 500;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+
+/* 5. NOTIFICATIONS */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The All / Unread switch */
+.filter {
+  display: inline-flex;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.filter button {
+  min-height: 36px;
+  padding: 6px 16px;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter button[aria-pressed="true"] {
+  background: var(--forest);
+  color: var(--white);
+}
+
+.notice-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  position: relative;
+  padding: 20px 24px 20px 44px;
+}
+.notice p { margin: 0 0 4px; }
+.notice .outcome { margin-top: 8px; font-style: italic; }
+
+.notice-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* The terracotta dot on unread notifications */
+.notice-dot {
+  position: absolute;
+  top: 27px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.notice.unread            { border-color: #E8C9BB; }
+.notice.unread .notice-dot { background: var(--terracotta); }
+
+
+/* 6. POP-UP MESSAGE (made by showMessage in js/helpers.js) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 120;
+  max-width: calc(100% - 32px);
+  padding: 14px 22px;
+  background: var(--forest);
+  border-radius: 18px;
+  color: var(--white);
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(43, 58, 46, 0.25);
+  opacity: 0;
+  translate: -50% 12px;
+  pointer-events: none;
+  transition: opacity 0.3s, translate 0.3s;
+}
+.toast.show {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+
+/* 7. PHOTO SHORTCUT ON THE MY HOMES CARDS */
+.photo-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.photo-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(43, 58, 46, 0.8);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+}
+.photo-link:hover .photo-badge,
+.photo-link:focus-visible .photo-badge { background: var(--terracotta); }
+
+
+/* 8. LIST / EDIT A PROPERTY FORM */
+.form-section { margin-bottom: 24px; }
+.form-section h2 { margin-bottom: 4px; }
+.form-section > .caption { margin-bottom: 20px; }
+
+/* Puts 2 or 3 fields side by side, and under each other on a phone */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 0 16px;
+}
+
+.field textarea { resize: vertical; }
+
+/* A heading for things that aren't one input, like the map */
+.field-label {
+  margin: 0 0 2px;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.info-box .button { margin-top: 12px; }
+.info-box p { margin: 0; }
+
+
+/* Photos */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.photo-cover {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.photo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+}
+.photo-buttons button {
+  min-height: 32px;
+  padding: 4px 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--forest);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.photo-buttons button:hover    { background: var(--sage); }
+.photo-buttons button:disabled { opacity: 0.4; cursor: default; }
+.photo-buttons [data-photo="remove"] { margin-left: auto; color: var(--terracotta-dark); }
+
+/* The "Add photos" box (it is a <label> for the hidden file input) */
+.photo-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 72px;
+  margin-bottom: 8px;
+  background: var(--field);
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+  color: var(--terracotta);
+  font-weight: 600;
+  cursor: pointer;
+}
+.photo-add:hover { border-color: var(--terracotta); }
+/* The file input is hidden, so show the keyboard outline on its label */
+
+.photo-add:has(+ #photo-input:focus-visible) {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+
+/* Map */
+.map {
+  height: 340px;
+  margin: 8px 0 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sage);
+}
+.map-missing {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  color: var(--text-soft);
+  text-align: center;
+}
+.map-numbers { align-items: start; }
+.map-numbers .button { margin-top: 28px; }
+
+@media (max-width: 600px) {
+  .map { height: 260px; }
+  .map-numbers .button { margin-top: 0; margin-bottom: 20px; }
+}
+
+
+/* 9. MY HOMES CARDS: same layout as the home cards on the home page */
+.photo-tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+.photo-tags .tag { margin: 0; box-shadow: 0 2px 6px rgba(43, 58, 46, 0.12); }
+
+.home-card .card-body > p { margin: 0; }
+.home-card .home-kind { margin-bottom: 2px; }
+.home-card h3 { margin-bottom: 6px; }
+
+.home-size {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+.home-size span { margin-left: 14px; }
+
+.home-price {
+  margin-top: 16px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 700;
+}
+.home-price span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.home-card .home-price + .caption { margin-top: 6px; }

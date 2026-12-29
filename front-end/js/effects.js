@@ -1,4 +1,4 @@
-// FieHaven animations. Load this after layout.js:
+// FieHeaven animations. Load this after layout.js:
 //   <script src="js/layout.js"></script>
 //   <script src="js/effects.js"></script>
 

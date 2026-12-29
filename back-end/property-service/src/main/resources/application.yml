@@ -1,0 +1,49 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: property-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/property_db
+    username: postgres
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 50MB
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Checks tokens made by user-service. Only the public key is needed here.
+          public-key-location: ${JWT_PUBLIC_KEY:file:../user-service/keys/public.pem}
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          user-service:
+            connect-timeout: 3000
+            read-timeout: 5000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+uploads:
+  folder: uploads
+
+subscription:
+  # false = every logged-in user counts as subscribed (development only).
+  # Set to true once GET /api/auth/me works in user-service.
+  check-enabled: ${SUBSCRIPTION_CHECK_ENABLED:false}

@@ -3,13 +3,12 @@ package com.fiehaven.user_service.controller;
 import com.fiehaven.user_service.response.UserResponse;
 import com.fiehaven.user_service.services.UserService;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.security.access.prepost.PreAuthorize;
-import java.util.*;
+
 import com.fiehaven.user_service.dto.RegisterRequest;
 import com.fiehaven.user_service.dto.UpdateUserRequest;
 import com.fiehaven.user_service.dto.LoginRequest;
 import com.fiehaven.user_service.response.AuthResponse;
-import com.fiehaven.user_service.response.UserResponse;
+
 import jakarta.validation.Valid;
 
 @RestController

@@ -1,6 +1,6 @@
 package com.fiehaven.user_service.entity;
 
-import com.fiehaven.user_service.entity.Role;
+
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -14,8 +14,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, unique = true)
-    private String username;
+    @Column( name = "username",nullable = false, unique = true)
+ 
+    private String userName;
 
     @Column(nullable = false)
     private String fullName;
@@ -58,11 +59,11 @@ public class User {
     }
 
     public String getUserName() {
-        return username;
+        return userName;
     }
 
-    public void setUserName(String username) {
-        this.username = username;
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
 
     public String getFullName() {

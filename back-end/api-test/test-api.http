@@ -1,0 +1,29 @@
+### Register User
+POST http://localhost:8081/api/auth/register
+Content-Type: application/json
+
+{
+  "userName": "kwame123",
+  "fullName": "kwame",
+  "email": "kwame@example.com",
+  "phoneNumber": "+233201234566",
+  "password": "TestPass123!"
+}
+
+### Login User
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "kwame@example.com",
+  "password": "TestPass123!"
+}
+
+### Get Current User
+GET http://localhost:8081/api/auth/me
+Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyZGQxZTNmNi1jMDk1LTQwZDMtYjU4OS00YjIxYzFiNzBmNDIiLCJyb2xlIjoiVVNFUiIsImlhdCI6MTc5ODU2NzEwNywiZXhwIjoxNzk4NTY3MjI3fQ.sV76HRwhE5uhRENi3eOWj_1v1hIEM9WvYTYLp8BSQeaIX0RhoaAJw9fcZCJjhEzPrg1FDIFX1219XTc79__3F3vNkkA6areWspZRotYKHoljREMSxN7_NEJkRK0p_FlEq0exTwrQDitzQYAPiz5StIK9RtCrS3lN3JpR_1zeYBXmFDmLwqXk2qmxynPCHwIENQiW8GvHa7titWmPcjtmt3f02avKp6ES2hRiYKQVwW5eDACGfxBcOM3XdpLZWCgW-e8LBMJr-eCGbb8F6fb5YHjA7aVEghnSZJ03bUVma6yjUUOzgx4t-7PrV1GauGeVD50zJ9xiHPafpSSkeuh3Ew
+
+
+### Get All Users (Admin)
+GET http://localhost:8081/api/admin/users
+Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyZGQxZTNmNi1jMDk1LTQwZDMtYjU4OS00YjIxYzFiNzBmNDIiLCJyb2xlIjoiVVNFUiIsImlhdCI6MTc5ODU2OTYyNiwiZXhwIjoxNzk4NTY5NzQ2fQ.IdLzpddo4RN8KTu41yFzYnCEAfZLM3_4oFMN5Ho7a30HdhqrjPI1tWhtuFiGhUhAGR1R40YEO6cU0ac-lF64IbPZqJBrDfYLVtfGrWtkIWU_8-1Z5j6AjHPvI456dzJVcjgKrufuZO63Ze4lEF6hrbGQtcuP7Hh41hdyUrM7cwStc8uBt50N029MDP6Fcv0YVan238V0ekbwc48rCrXadgx3hkoXIF5qPsjfHkUu1kMtftCW7LYoJ0oESb_dC7YwEiiefZzDYGIZDO221fq8onAoJA9lnVIit7Tlc2Z-lGmrpOfG_OlY2uX6DQNgvVkbWjX6Ng182phJQQ08ZHcz8g

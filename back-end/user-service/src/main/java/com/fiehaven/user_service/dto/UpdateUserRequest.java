@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 public class UpdateUserRequest {
 
     @Size(min = 3, max = 30)
-    private String username;
+    private String userName;
 
     @Size(min = 2, max = 100)
     private String fullName;
@@ -20,8 +20,8 @@ public class UpdateUserRequest {
     public UpdateUserRequest() {
     }
 
-    public void setUserName(String username){
-        this.username = username ;
+    public void setUserName(String userName){
+        this.userName = userName ;
     }
     public void setPhoneNumber(String phoneNumber){
         this.phoneNumber = phoneNumber ;
@@ -41,7 +41,7 @@ public class UpdateUserRequest {
         return email ;
     }
     public String getUserName(){
-        return username ;
+        return userName ;
     }
 
     public String getFullName(){

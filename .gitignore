@@ -432,5 +432,7 @@ FodyWeavers.xsd
 **/.env
 **/target/
 **/keys/
+/back-end/api-test/userE.txt
+/back-end/api-test/user1.txt
 # Ignore all VS Code workspace settings
 .vscode/

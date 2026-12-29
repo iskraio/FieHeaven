@@ -9,7 +9,7 @@ public class RegisterRequest {
 
     @NotBlank
     @Size(min = 3, max = 30)
-    private String username;
+    private String userName;
 
     @NotBlank
     @Size(min = 2, max = 100)
@@ -28,8 +28,8 @@ public class RegisterRequest {
 
     
 
-    public void setUserName(String username){
-        this.username = username ;
+    public void setUserName(String userName){
+        this.userName = userName ;
     }
     public void setFullName(String fullName){
         this.fullName = fullName ;
@@ -48,7 +48,7 @@ public class RegisterRequest {
 
 
     public String getUserName(){
-        return username ;
+        return userName ;
     }
     public String getFullName(){
         return fullName ;

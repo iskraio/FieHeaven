@@ -14,10 +14,11 @@ import com.fiehaven.user_service.repository.UserRepo;
 import com.fiehaven.user_service.response.UserResponse;
 import com.fiehaven.user_service.security.JwtService;
 import com.fiehaven.user_service.response.AuthResponse;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -44,7 +45,7 @@ public class UserService {
             throw new RuntimeException("Email already exists");
         }
 
-        if (userRepo.existsByUsername(request.getUserName())) {
+        if (userRepo.existsByUserName(request.getUserName())) {
             throw new RuntimeException("Username already exists");
         }
 
@@ -85,11 +86,12 @@ public class UserService {
 
     public UserResponse getCurrentUser() {
 
-        String email = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getName();
+        UUID userId = UUID.fromString(
+                SecurityContextHolder.getContext()
+                        .getAuthentication()
+                        .getName());
 
-        User user = userRepo.findByEmail(email)
+        User user = userRepo.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         return mapToUserResponse(user);
@@ -97,16 +99,17 @@ public class UserService {
 
     public UserResponse updateUser(UpdateUserRequest request) {
 
-        String email = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getName();
+        UUID userId = UUID.fromString(
+                SecurityContextHolder.getContext()
+                        .getAuthentication()
+                        .getName());
 
-        User user = userRepo.findByEmail(email)
+        User user = userRepo.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         if (request.getUserName() != null
                 && !request.getUserName().equals(user.getUserName())
-                && userRepo.existsByUsername(request.getUserName())) {
+                && userRepo.existsByUserName(request.getUserName())) {
             throw new RuntimeException("Username already exists");
         }
 
@@ -150,6 +153,8 @@ public class UserService {
                 .map(this::mapToUserResponse)
                 .toList();
     }
+
+    
 
     private UserResponse mapToUserResponse(User user) {
 

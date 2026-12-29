@@ -45,5 +45,5 @@ uploads:
 
 subscription:
   # false = every logged-in user counts as subscribed (development only).
-  # Set to true once GET /api/auth/me works in user-service.
+  # Set to true once users can buy a subscription. Until then nobody has one.
   check-enabled: ${SUBSCRIPTION_CHECK_ENABLED:false}

@@ -18,6 +18,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -85,24 +86,14 @@ public class UserService {
 
     public UserResponse getCurrentUser() {
 
-        String email = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getName();
-
-        User user = userRepo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        User user = getLoggedInUser();
 
         return mapToUserResponse(user);
     }
 
     public UserResponse updateUser(UpdateUserRequest request) {
 
-        String email = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getName();
-
-        User user = userRepo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        User user = getLoggedInUser();
 
         if (request.getUserName() != null
                 && !request.getUserName().equals(user.getUserName())
@@ -149,6 +140,17 @@ public class UserService {
                 .stream()
                 .map(this::mapToUserResponse)
                 .toList();
+    }
+
+    // The token's subject is the user's id (see JwtService), not their email
+    private User getLoggedInUser() {
+
+        String userId = SecurityContextHolder.getContext()
+                .getAuthentication()
+                .getName();
+
+        return userRepo.findById(UUID.fromString(userId))
+                .orElseThrow(() -> new RuntimeException("User not found"));
     }
 
     private UserResponse mapToUserResponse(User user) {

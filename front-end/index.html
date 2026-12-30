@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FieHeaven: find a place to feel at home</title>
+  <meta name="description" content="Find a home to rent in Kumasi and deal directly with the owner. No agent fees.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/homes.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container">
+
+      <!-- Welcome -->
+      <section class="hero">
+        <div class="hero-text">
+          <p class="small-heading">A little space. A fresh start in Kumasi.</p>
+          <h1>Find a place<br>to feel at home.</h1>
+          <p class="hero-intro">Room to settle in around Ayeduase, Kotei and KNUST. Connect directly with verified property owners, with no middlemen.</p>
+          <div class="button-row">
+            <a class="button" href="browse.html">Explore all spaces</a>
+            <a class="button button-light" href="subscribe.html">Subscribe · GHS 20/mo</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="images/living-room.jpg" alt="Warm living room with a grey sofa, leather stools and tall plants">
+          <p>Thoughtfully chosen. Ready for you.</p>
+        </div>
+      </section>
+
+      <!-- Search. The form opens browse.html with the choices in the address,
+           for example browse.html?area=Kotei&type=House&price=2000-3000 -->
+      <form class="search card" id="search" action="browse.html">
+        <div class="field">
+          <label for="area">Area</label>
+          <select id="area" name="area">
+            <option value="">Any area</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="type">Property type</label>
+          <select id="type" name="type">
+            <option value="">Any type</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="price">Rent per month</label>
+          <select id="price" name="price">
+            <option value="">Any price</option>
+            <option value="1000-2000">GHS 1,000 to 2,000</option>
+            <option value="2000-3000">GHS 2,000 to 3,000</option>
+            <option value="3000-4000">GHS 3,000 to 4,000</option>
+            <option value="4000-5000">GHS 4,000 to 5,000</option>
+          </select>
+        </div>
+        <button class="button button-main magnetic" type="submit">Find my home</button>
+        <p class="search-result" id="search-result" aria-live="polite"></p>
+      </form>
+
+      <!-- Featured homes. js/home.js puts the cards in. -->
+      <section class="featured">
+        <div class="section-top reveal">
+          <div>
+            <h2>Spaces worth settling into</h2>
+            <p>A few of our favourite spaces in Ayeduase, Kotei and Bomso. Click any home to see its photos and details.</p>
+          </div>
+          <a class="view-all" href="browse.html">View all listings <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="card-grid" id="featured-homes"></div>
+      </section>
+
+      <!-- Subscribe -->
+      <section class="subscribe-band reveal">
+        <div>
+          <p class="small-heading">One simple membership · GHS 20 / month</p>
+          <h2>Direct owner access. Zero agent stress.</h2>
+        </div>
+        <div>
+          <p>Subscribe for just <strong>GHS 20/month</strong> to unlock owners' phone numbers, WhatsApp contacts and exact locations, and to list your own properties. Rent Management stays open to you, even after your plan ends.</p>
+          <div class="button-row">
+            <a class="button button-light" href="subscribe.html">Subscribe for GHS 20/month</a>
+            <a class="button button-outline" href="my-properties.html">Open Rent Management</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- The order matters: effects.js animates the cards that home.js adds -->
+  <script src="js/layout.js"></script>
+  <script src="js/homes.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

@@ -1,7 +1,5 @@
 package com.fiehaven.property_service.services;
 
-import java.time.LocalDateTime;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -9,8 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
-import com.fiehaven.property_service.client.UserClient;
-import com.fiehaven.property_service.client.UserInfo;
+import com.fiehaven.property_service.client.SubscriptionClient;
+import com.fiehaven.property_service.client.SubscriptionInfo;
 import com.fiehaven.property_service.exception.ApiException;
 
 import feign.FeignException;
@@ -20,13 +18,13 @@ public class SubscriptionService {
 
     private static final Logger log = LoggerFactory.getLogger(SubscriptionService.class);
 
-    private final UserClient userClient;
+    private final SubscriptionClient subscriptionClient;
     private final boolean checkEnabled;
 
     public SubscriptionService(
-            UserClient userClient,
+            SubscriptionClient subscriptionClient,
             @Value("${subscription.check-enabled}") boolean checkEnabled) {
-        this.userClient = userClient;
+        this.subscriptionClient = subscriptionClient;
         this.checkEnabled = checkEnabled;
 
         if (!checkEnabled) {
@@ -41,20 +39,19 @@ public class SubscriptionService {
             return;
         }
 
-        LocalDateTime expiresAt = getExpiryDate(token);
-
-        if (expiresAt == null || !LocalDateTime.now().isBefore(expiresAt)) {
+        if (!isSubscribed(token)) {
             throw new ApiException(HttpStatus.FORBIDDEN, "You need an active subscription to do this.");
         }
     }
 
-    private LocalDateTime getExpiryDate(Jwt token) {
+    private boolean isSubscribed(Jwt token) {
         try {
-            UserInfo user = userClient.getCurrentUser("Bearer " + token.getTokenValue());
-            return user.getSubscriptionExpiresAt();
+            SubscriptionInfo subscription =
+                    subscriptionClient.getMySubscription("Bearer " + token.getTokenValue());
+            return subscription.isActive();
         } catch (FeignException exception) {
             // If we cannot check, we do not let the user through
-            log.error("Could not check the subscription with user-service", exception);
+            log.error("Could not check the subscription with subscription-service", exception);
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,
                     "We could not check your subscription. Please try again.");
         }

@@ -16,7 +16,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.fiehaven.property_service.client.UserClient;
+import com.fiehaven.property_service.client.SubscriptionClient;
 
 @SpringBootTest(properties = "subscription.check-enabled=false")
 @AutoConfigureMockMvc
@@ -27,7 +27,7 @@ class SubscriptionCheckOffTests {
     private MockMvc mvc;
 
     @MockitoBean
-    private UserClient userClient;
+    private SubscriptionClient subscriptionClient;
     @MockitoBean
     private JwtDecoder jwtDecoder;
 
@@ -36,6 +36,6 @@ class SubscriptionCheckOffTests {
         mvc.perform(get("/api/properties").with(jwt().jwt(token -> token.subject(UUID.randomUUID().toString()))))
                 .andExpect(status().isOk());
         mvc.perform(get("/api/properties")).andExpect(status().isUnauthorized());
-        verifyNoInteractions(userClient);
+        verifyNoInteractions(subscriptionClient);
     }
 }

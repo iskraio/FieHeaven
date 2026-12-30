@@ -58,7 +58,9 @@ Errors look like `{ "message": "You can only edit your own homes." }`.
 
 ## Subscription check
 
-`subscription.check-enabled` in `application.yml` is `false` for now, so **every logged-in user counts as subscribed**. The real check reads `subscriptionExpiresAt` from `GET /api/auth/me` in user-service. Set it to `true` once users can buy a subscription. Until then nobody has an expiry date, so nobody could browse or list homes. To try the real check now, set `$env:SUBSCRIPTION_CHECK_ENABLED = "true"` and give your test user a future `subscription_expires_at` in `auth_db`.
+`subscription.check-enabled` in `application.yml` is `false` for now, so **every logged-in user counts as subscribed**. This lets you work on properties without running subscription-service.
+
+To use the real check, start `subscription-service` and set `$env:SUBSCRIPTION_CHECK_ENABLED = "true"` before starting this service. It then asks `GET /api/subscriptions/me` whether the user is subscribed. If subscription-service cannot be reached, browsing and publishing answer 503. Turn the check on for everyone once the whole team runs subscription-service.
 
 ## For the team to confirm
 

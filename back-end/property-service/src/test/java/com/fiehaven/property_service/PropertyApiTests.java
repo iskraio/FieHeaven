@@ -9,7 +9,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,8 +27,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
-import com.fiehaven.property_service.client.UserClient;
-import com.fiehaven.property_service.client.UserInfo;
+import com.fiehaven.property_service.client.SubscriptionClient;
+import com.fiehaven.property_service.client.SubscriptionInfo;
 import com.fiehaven.property_service.config.SampleDataLoader;
 import com.fiehaven.property_service.entity.Property;
 import com.fiehaven.property_service.entity.PropertyStatus;
@@ -56,7 +55,7 @@ class PropertyApiTests {
     private ImageStorageService imageStorageService;
 
     @MockitoBean
-    private UserClient userClient;
+    private SubscriptionClient subscriptionClient;
     @MockitoBean
     private JwtDecoder jwtDecoder;
 
@@ -65,7 +64,7 @@ class PropertyApiTests {
     @BeforeEach
     void setUp() throws Exception {
         propertyRepo.deleteAll();
-        subscriptionEnds(LocalDateTime.now().plusDays(10));
+        subscriptionIsActive(true);
         photos = imageStorageService.saveImages(List.of(
                 photo("a.png", PNG), photo("b.png", PNG), photo("c.jpg", JPG), photo("d.jpg", JPG)));
     }
@@ -94,19 +93,17 @@ class PropertyApiTests {
     }
 
     @Test
-    void expiredOrMissingSubscriptionCannotBrowseOrPublish() throws Exception {
-        for (LocalDateTime end : new LocalDateTime[] {null, LocalDateTime.now().minusMinutes(1)}) {
-            subscriptionEnds(end);
-            mvc.perform(get("/api/properties").with(user(OWNER))).andExpect(status().isForbidden());
-            mvc.perform(publish(body())).andExpect(status().isForbidden());
-        }
+    void userWithoutActiveSubscriptionCannotBrowseOrPublish() throws Exception {
+        subscriptionIsActive(false);
+        mvc.perform(get("/api/properties").with(user(OWNER))).andExpect(status().isForbidden());
+        mvc.perform(publish(body())).andExpect(status().isForbidden());
         assertThat(propertyRepo.count()).isZero();
     }
 
     @Test
     void graceAccessLetsOwnerSeeAndEditOwnHomes() throws Exception {
         UUID id = savedHome();
-        subscriptionEnds(LocalDateTime.now().minusDays(1));
+        subscriptionIsActive(false);
 
         mvc.perform(get("/api/properties/mine").with(user(OWNER)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(1)));
@@ -134,8 +131,8 @@ class PropertyApiTests {
     }
 
     @Test
-    void userServiceDownDoesNotLetUsersThrough() throws Exception {
-        when(userClient.getCurrentUser(anyString())).thenThrow(mock(FeignException.class));
+    void subscriptionServiceDownDoesNotLetUsersThrough() throws Exception {
+        when(subscriptionClient.getMySubscription(anyString())).thenThrow(mock(FeignException.class));
         mvc.perform(get("/api/properties").with(user(OWNER))).andExpect(status().isServiceUnavailable());
     }
 
@@ -233,10 +230,10 @@ class PropertyApiTests {
         return jwt().jwt(token -> token.subject(id.toString()));
     }
 
-    private void subscriptionEnds(LocalDateTime end) {
-        UserInfo info = new UserInfo();
-        info.setSubscriptionExpiresAt(end);
-        when(userClient.getCurrentUser(anyString())).thenReturn(info);
+    private void subscriptionIsActive(boolean active) {
+        SubscriptionInfo info = new SubscriptionInfo();
+        info.setActive(active);
+        when(subscriptionClient.getMySubscription(anyString())).thenReturn(info);
     }
 
     private static MockMultipartFile photo(String name, byte[] content) {

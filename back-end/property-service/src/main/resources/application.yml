@@ -31,7 +31,7 @@ spring:
     openfeign:
       client:
         config:
-          user-service:
+          subscription-service:
             connect-timeout: 3000
             read-timeout: 5000
 
@@ -45,5 +45,5 @@ uploads:
 
 subscription:
   # false = every logged-in user counts as subscribed (development only).
-  # Set to true once users can buy a subscription. Until then nobody has one.
+  # true = ask subscription-service, which must then be running.
   check-enabled: ${SUBSCRIPTION_CHECK_ENABLED:false}

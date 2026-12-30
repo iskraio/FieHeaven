@@ -1,0 +1,157 @@
+/* Only for the Browse page (browse.html). */
+
+main { padding-top: 40px; }
+
+.page-top p { max-width: 640px; color: var(--text-soft); font-size: 17px; }
+
+
+/* 1. FILTERS */
+.filters {
+  margin-top: 28px;
+  padding: 24px 32px 28px;
+}
+
+.area-choices {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.area-choices legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+#area-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Each area is a radio button that looks like a pill */
+.area-choices input {
+  position: absolute;
+  opacity: 0;
+}
+.area-choices span {
+  display: block;
+  padding: 10px 20px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.area-choices span:hover { background: var(--sage); }
+.area-choices input:checked + span {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+.area-choices input:focus-visible + span {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.filter-row .field { margin: 0; }
+
+.filters select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235B6159' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+
+
+/* 2. HOMES on the left, map on the right */
+.browse-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  align-items: start;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.results-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.text-button {
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: var(--terracotta);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.text-button:hover { text-decoration: underline; }
+
+.home-card[hidden] { display: none; }
+
+.no-results { padding: 56px 32px; text-align: center; }
+
+
+/* 3. MAP: stays in view while the homes scroll */
+.map-card {
+  position: sticky;
+  top: 88px;
+  padding: 24px;
+}
+.map-card h2           { margin-bottom: 4px; font-size: 22px; }
+.map-card .caption     { margin: 0 0 14px; }
+.map-card .caption:last-child { margin: 12px 0 0; }
+
+/* The round buttons on the map, one for each area */
+.area-spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  translate: -50% -50%;
+  background: var(--terracotta);
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(43, 58, 46, 0.25);
+  color: var(--white);
+  font: 700 15px var(--body-font);
+  cursor: pointer;
+  transition: scale 0.2s, background 0.2s;
+}
+.area-spot:hover,
+.area-spot.pointed-at          { scale: 1.2; }
+.area-spot[aria-pressed="true"] { background: var(--forest); scale: 1.2; }
+.area-spot.empty               { background: #85877C; }
+
+/* The area's name, just below its button */
+.area-spot span {
+  position: absolute;
+  top: calc(100% + 2px);
+  padding: 1px 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  color: var(--forest);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+
+/* 4. SMALLER SCREENS */
+@media (max-width: 1150px) {
+  .browse-layout { grid-template-columns: 1fr; }
+  .map-card      { position: static; order: -1; }
+}
+@media (max-width: 700px) {
+  .filters    { padding: 20px; }
+  .filter-row { grid-template-columns: 1fr 1fr; gap: 14px; }
+}

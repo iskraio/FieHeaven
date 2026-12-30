@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse homes · FieHeaven</title>
+  <meta name="description" content="Homes to rent around KNUST, straight from their owners.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/homes.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/browse.css">
+</head>
+<body data-page="browse">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container">
+
+      <div class="page-top">
+        <h1>Browse homes</h1>
+        <p>Every home is listed by its owner. Look around for free, and subscribe when you want to contact one.</p>
+      </div>
+
+      <!-- Filters. js/browse.js puts in the areas and types, and updates the
+           homes each time something changes. -->
+      <form class="filters card" id="filters">
+        <fieldset class="area-choices">
+          <legend>Area</legend>
+          <div id="area-choices"></div>
+        </fieldset>
+        <div class="filter-row">
+          <div class="field">
+            <label for="type">Property type</label>
+            <select id="type" name="type">
+              <option value="">Any type</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Rent per month</label>
+            <select id="price" name="price">
+              <option value="">Any price</option>
+              <option value="1000-2000">GHS 1,000 to 2,000</option>
+              <option value="2000-3000">GHS 2,000 to 3,000</option>
+              <option value="3000-4000">GHS 3,000 to 4,000</option>
+              <option value="4000-5000">GHS 4,000 to 5,000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="beds">Bedrooms</label>
+            <select id="beds" name="beds">
+              <option value="">Any number</option>
+              <option value="2">2 or more</option>
+              <option value="3">3 or more</option>
+              <option value="4">4 or more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="">Recommended</option>
+              <option value="cheapest">Lowest rent first</option>
+              <option value="dearest">Highest rent first</option>
+              <option value="biggest">Biggest first</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="browse-layout">
+        <section aria-label="Homes">
+          <div class="results-top">
+            <h2 id="results-count" aria-live="polite"></h2>
+            <button class="text-button" id="clear-filters" type="button">Clear filters</button>
+          </div>
+          <div class="card-grid" id="results"></div>
+          <div class="no-results card" id="no-results" hidden>
+            <h3>No homes match that yet</h3>
+            <p>Try another area, a wider price or fewer bedrooms.</p>
+            <button class="button" id="clear-filters-too" type="button">Show all homes</button>
+          </div>
+        </section>
+
+        <aside class="map-card card">
+          <h2>Pick an area</h2>
+          <p class="caption">The numbers show how many homes fit your filters.</p>
+          <div class="map" id="area-map"></div>
+          <p class="caption">A sketch map, not to scale.</p>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/homes.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/browse.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* The drawn map. Goes with js/map.js. */
+
+.map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.map-drawing { display: block; width: 100%; height: 100%; }
+
+.map-drawing text {
+  fill: #58683C;
+  font: 600 17px var(--body-font);
+  text-anchor: middle;
+}
+
+.map-label {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 3px 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* A pin. Its tip points at the place. */
+.map-pin {
+  position: absolute;
+  width: 38px;
+  height: 46px;
+  translate: -50% -100%;
+  color: var(--terracotta);
+  filter: drop-shadow(0 4px 5px rgba(43, 58, 46, 0.3));
+  pointer-events: none;
+}

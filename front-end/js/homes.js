@@ -17,7 +17,13 @@ const homes = [
   { id: 5, title: "Boadi Garden House", area: "Boadi", type: "House",
     beds: 3, baths: 3, size: 1600, rent: 3500, status: "Available", photo: "images/garden-house.jpg" },
   { id: 6, title: "Ayeduase Sunrise Studio", area: "Ayeduase", type: "Self-contained",
-    beds: 1, baths: 1, size: 480, rent: 1000, status: "Available", photo: "images/studio.jpg" }
+    beds: 1, baths: 1, size: 480, rent: 1000, status: "Available", photo: "images/studio.jpg" },
+  { id: 7, title: "Kentinkrono Palm House", area: "Kentinkrono", type: "House",
+    beds: 4, baths: 3, size: 1900, rent: 4500, status: "Available", photo: "images/palm-house.jpg" },
+  { id: 8, title: "Boadi Hillside Apartment", area: "Boadi", type: "Apartment",
+    beds: 2, baths: 2, size: 920, rent: 2200, status: "Available", photo: "images/blue-apartment.jpg" },
+  { id: 9, title: "Bomso Gate Apartment", area: "Bomso", type: "Apartment",
+    beds: 1, baths: 1, size: 610, rent: 1500, status: "Available", photo: "images/plant-studio.jpg" }
 ];
 
 const homeTypes = ["Apartment", "House", "Self-contained"];
@@ -28,13 +34,15 @@ const savedIds = new Set([2, 5]);
 
 // Finds the available homes that match a search.
 // An empty area or type means "any". price looks like "1000-2000", or "" for any price.
-function findHomes({ area, type, price }) {
+// beds is the fewest bedrooms wanted.
+function findHomes({ area, type, price, beds }) {
   const [lowest, highest] = price ? price.split("-").map(Number) : [0, Infinity];
 
   return homes.filter(home =>
     home.status === "Available" &&
     (!area || home.area === area) &&
     (!type || home.type === type) &&
+    home.beds >= Number(beds || 0) &&
     home.rent >= lowest && home.rent <= highest
   );
 }

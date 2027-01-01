@@ -87,7 +87,7 @@ function homeCard(home) {
 
 // The heart button. Visitors need an account first, so they go to Sign up.
 document.addEventListener("click", event => {
-  const button = event.target.closest(".save-button");
+  const button = event.target.closest(".save-button, .save-toggle");
   if (!button) return;
 
   if (!user.isLoggedIn) {

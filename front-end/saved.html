@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved homes · FieHeaven</title>
+  <meta name="description" content="The homes you saved for later.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/homes.css">
+  <link rel="stylesheet" href="css/saved.css">
+</head>
+<body data-page="saved">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container">
+
+      <div class="saved-top">
+        <div>
+          <h1>Saved homes</h1>
+          <p id="saved-intro"></p>
+        </div>
+        <a class="button button-light" id="keep-browsing" href="browse.html">Keep browsing</a>
+      </div>
+
+      <!-- js/saved.js puts the cards in, and shows one of the two messages
+           below when there are none -->
+      <div class="card-grid" id="saved-homes"></div>
+
+      <section class="empty card" id="nothing-saved" hidden>
+        <img src="images/plant-studio.jpg" alt="">
+        <div>
+          <h2>Nothing saved yet</h2>
+          <p>Tap the heart on any home you like, and it will wait for you here.</p>
+          <a class="button button-main" href="browse.html">Browse homes</a>
+        </div>
+      </section>
+
+      <section class="empty card" id="log-in-first" hidden>
+        <img src="images/plant-studio.jpg" alt="">
+        <div>
+          <h2>Log in to see your saved homes</h2>
+          <p>An account is free. It keeps the homes you like in one place, so you can compare them later.</p>
+          <div class="empty-buttons">
+            <a class="button button-main" href="signup.html">Create an account</a>
+            <a class="button button-light" href="signup.html#login">Log in</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Appears for a few seconds after a home is removed -->
+  <div class="undo" id="undo" role="status">
+    <span id="undo-text"></span>
+    <button type="button" id="undo-button">Undo</button>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/homes.js"></script>
+  <script src="js/saved.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscribe · FieHeaven</title>
+  <meta name="description" content="GHS 20 for 30 days unlocks owners' contacts and exact locations on FieHeaven.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/subscribe.css">
+</head>
+<body data-page="subscribe">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="container">
+
+      <div class="subscribe-top">
+        <h1>One flat rate. Unlimited access.</h1>
+        <p>No agent fees, no commissions and no paid viewings. Pay GHS 20 for 30 days to unlock owners' contacts, exact pins and Ghana Post GPS codes, and to publish your own listings.</p>
+      </div>
+
+      <!-- Only for people whose plan has ended -->
+      <div class="ended card" id="ended" hidden>
+        <div>
+          <h2>Your plan ended on <span id="ended-date"></span></h2>
+          <p>Owners' contacts are locked again and you can't publish new listings. You can still manage the properties and rentals you already have.</p>
+        </div>
+        <a class="button button-light" href="my-properties.html">My Properties &amp; Rentals</a>
+      </div>
+
+      <div class="plan-layout">
+
+        <!-- What you get -->
+        <section class="plan">
+          <div class="plan-top">
+            <div>
+              <p>All access</p>
+              <h2>FieHeaven Pro</h2>
+            </div>
+            <div class="plan-price">
+              <strong>GHS 20</strong>
+              <p>for 30 days</p>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Unlock every owner's contact.</strong> Phone numbers and WhatsApp.</li>
+            <li><strong>See exact locations.</strong> The map pin and Ghana Post GPS code of every home.</li>
+            <li><strong>Publish your own listings.</strong> Add houses, apartments and self-contained rooms.</li>
+            <li class="always"><strong>Rent management stays free.</strong> After your plan ends you can still view and edit your listings and rentals.</li>
+          </ul>
+          <p class="plan-note">Rent is never paid through FieHeaven. You inspect the home, agree the terms and pay the owner directly, in person.</p>
+        </section>
+
+        <!-- The right side shows one of these four. js/subscribe.js decides which. -->
+        <div class="pay-side">
+
+          <section class="card pay-card" id="sign-up-first" hidden>
+            <h2>First, create an account</h2>
+            <p>Your plan is linked to your account, so it works on any phone or laptop. Signing up is free and takes a minute.</p>
+            <a class="button button-main" href="signup.html">Create an account</a>
+            <a class="button button-light" href="signup.html#login">I already have one</a>
+          </section>
+
+          <form class="card pay-card" id="pay-form" novalidate hidden>
+            <h2>Pay with Mobile Money</h2>
+            <p>Choose your network, check your number, then approve the prompt on your phone.</p>
+
+            <fieldset class="networks">
+              <legend>Network</legend>
+              <label><input type="radio" name="network" value="MTN MoMo" checked><span>MTN MoMo</span></label>
+              <label><input type="radio" name="network" value="Telecel Cash"><span>Telecel Cash</span></label>
+              <label><input type="radio" name="network" value="AirtelTigo"><span>AirtelTigo</span></label>
+            </fieldset>
+
+            <div class="field">
+              <label for="momo-number"><span id="network-name">MTN MoMo</span> number</label>
+              <input id="momo-number" name="number" type="tel" inputmode="tel" autocomplete="tel"
+                     placeholder="020 000 0000" aria-describedby="number-error">
+              <p class="error" id="number-error" role="alert"></p>
+            </div>
+
+            <div class="total"><span>Total due today</span><strong>GHS 20.00</strong></div>
+            <button class="button button-main magnetic" type="submit">Pay GHS 20 and unlock access</button>
+
+            <ol class="pay-steps">
+              <li>Approve the prompt on your phone.</li>
+              <li>Your account unlocks straight away.</li>
+              <li>We remind you three days before it ends.</li>
+            </ol>
+          </form>
+
+          <section class="card pay-card approving" id="waiting" aria-live="polite" hidden>
+            <div class="phone" aria-hidden="true"><span></span></div>
+            <h2>Check your phone</h2>
+            <p>We sent a prompt to <strong id="waiting-number"></strong>. Enter your Mobile Money PIN there to approve GHS 20.00.</p>
+            <p class="caption">Never type your PIN on this website.</p>
+            <button class="text-button" type="button" id="cancel-payment">Cancel</button>
+          </section>
+
+          <section class="card pay-card" id="active-plan" hidden>
+            <span class="tag tag-green">Active</span>
+            <h2 id="active-title">Your plan is active</h2>
+            <p>Every owner's contact and exact location is unlocked until <strong id="active-until"></strong>.</p>
+            <div class="days" role="img" id="days">
+              <div id="days-bar"></div>
+            </div>
+            <p class="days-text" id="days-text"></p>
+            <a class="button button-main" id="next-step" href="browse.html">Browse homes</a>
+            <a class="button button-light" href="add-property.html">List a property</a>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/layout.js"></script>
+  <script src="js/subscribe.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

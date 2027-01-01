@@ -12,10 +12,41 @@
 const user = {
   isLoggedIn: false,
   name: "Ama Serwaa",
-  isSubscribed: false,
-  savedHomes: 2,
-  unreadNotifications: 3
+  phone: "+233241234567",
+  subscriptionExpiresAt: null,     // a date, or null if they never subscribed
+  savedIds: [2, 5],                // the ids of their saved homes
+  unreadNotifications: 3,
+  ...rememberedUser()
 };
+
+user.isSubscribed = isSubscribed();
+
+// Until there is a back end, the browser remembers what changed, so that
+// someone who logs in on one page is still logged in on the next.
+function rememberedUser() {
+  try {
+    return JSON.parse(localStorage.getItem("fieheaven-user"));
+  } catch {
+    return {};
+  }
+}
+
+// Changes the user and redraws the bar, e.g. saveUser({ isLoggedIn: true })
+function saveUser(changes) {
+  Object.assign(user, changes);
+  user.isSubscribed = isSubscribed();
+  try {
+    localStorage.setItem("fieheaven-user", JSON.stringify(user));
+  } catch {
+    // The browser doesn't allow storage. Everything still works on this page.
+  }
+  drawHeader();
+  drawFooter();
+}
+
+function isSubscribed() {
+  return user.isLoggedIn && new Date(user.subscriptionExpiresAt) > new Date();
+}
 
 const areas = ["Ayeduase", "Kotei", "Bomso", "Boadi", "Kentinkrono"];
 
@@ -87,7 +118,7 @@ function loggedInLinks() {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>
           </svg>
-          Saved ${countBadge(user.savedHomes)}`)}
+          Saved ${countBadge(user.savedIds.length)}`)}
       </span>
       <div class="has-dropdown profile-menu">
         <button class="dropdown-button profile-button" type="button" aria-label="Your account" aria-expanded="false">
@@ -188,6 +219,8 @@ function closeDropdowns(except) {
 }
 
 document.addEventListener("click", event => {
+  if (event.target.closest(".log-out")) saveUser({ isLoggedIn: false });
+
   const menuButton = event.target.closest(".menu-button");
   const dropdownButton = event.target.closest(".dropdown-button");
 

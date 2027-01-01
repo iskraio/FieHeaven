@@ -81,6 +81,9 @@ p  { margin: 0 0 16px; }
 a   { color: var(--terracotta); }
 img { display: block; max-width: 100%; }
 
+/* Anything with the "hidden" attribute is hidden, whatever its other styles say */
+[hidden] { display: none !important; }
+
 .caption {
   color: var(--muted);
   font-size: 14px;

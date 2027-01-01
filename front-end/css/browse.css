@@ -95,8 +95,6 @@ main { padding-top: 40px; }
 }
 .text-button:hover { text-decoration: underline; }
 
-.home-card[hidden] { display: none; }
-
 .no-results { padding: 56px 32px; text-align: center; }
 
 

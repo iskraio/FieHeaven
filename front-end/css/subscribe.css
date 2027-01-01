@@ -1,0 +1,246 @@
+/* Only for the Subscription page (subscribe.html). */
+
+main { padding-top: 48px; }
+
+.subscribe-top {
+  max-width: 860px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.subscribe-top p { max-width: 640px; margin-inline: auto; color: var(--text-soft); font-size: 17px; }
+
+/* Everything below the title shares the same edges */
+.ended, .plan-layout { max-width: 1060px; margin: 0 auto; }
+
+.ended {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: 24px;
+  padding: 24px 32px;
+  background: var(--gold-light);
+  border-color: #E8D49F;
+}
+.ended h2      { margin-bottom: 4px; font-size: 22px; }
+.ended p       { margin: 0; }
+.ended .button { flex: none; }
+
+.plan-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+
+/* 1. WHAT YOU GET */
+.plan {
+  padding: 40px;
+  background: var(--forest);
+  border-radius: 32px;
+  color: var(--white);
+}
+.plan p { margin: 0; }
+
+.plan-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.plan-top h2 { margin: 0; font-size: 30px; }
+.plan-top p  { color: #CBD3C6; font-size: 14px; }
+
+.plan-price        { text-align: right; }
+.plan-price strong { font: 500 42px/1.1 var(--heading-font); white-space: nowrap; }
+
+.plan ul { margin: 28px 0; padding: 0; list-style: none; }
+.plan li {
+  position: relative;
+  margin-bottom: 18px;
+  padding-left: 40px;
+  color: #DDE3D9;
+}
+.plan li strong { display: block; color: var(--white); }
+.plan li::before {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--terracotta);
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+.plan li.always::before { background: var(--success); }
+
+.plan .plan-note {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #CBD3C6;
+  font-size: 14px;
+}
+
+
+/* 2. PAYMENT */
+.pay-side { display: grid; }
+.pay-card {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  border-radius: 32px;
+}
+.pay-card h2   { margin-bottom: 4px; font-size: 28px; }
+.pay-card > p  { color: var(--text-soft); }
+.pay-card .tag { align-self: flex-start; }
+.pay-card > .button + .button { margin-top: 10px; }
+
+#sign-up-first,
+#active-plan,
+.approving { justify-content: center; }
+
+.networks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 4px 0 20px;
+  padding: 0;
+  border: 0;
+}
+.networks legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+.networks input { position: absolute; opacity: 0; }
+.networks span {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 8px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.networks span:hover { background: var(--sage); }
+.networks input:checked + span {
+  background: var(--terracotta-light);
+  border-color: var(--terracotta);
+  color: var(--terracotta-dark);
+}
+.networks input:focus-visible + span {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.error { margin: 6px 0 0; color: #A3301F; font-size: 14px; }
+.field input[aria-invalid="true"] { border-color: #A3301F; }
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.total span   { color: var(--text-soft); }
+.total strong { font: 500 24px var(--heading-font); }
+
+.pay-steps {
+  margin: 24px 0 0;
+  padding: 20px 0 0 20px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 15px;
+}
+.pay-steps li { margin-bottom: 4px; }
+
+
+/* 3. WAITING for the person to approve */
+.approving { align-items: center; text-align: center; }
+
+.phone {
+  position: relative;
+  width: 74px;
+  height: 128px;
+  margin-bottom: 24px;
+  background: var(--forest);
+  border-radius: 18px;
+  animation: buzz 1.4s infinite;
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: var(--sage);
+  border-radius: 11px;
+}
+.phone span {
+  position: absolute;
+  top: 34px;
+  left: 14px;
+  right: 14px;
+  height: 40px;
+  background: var(--terracotta);
+  border-radius: 8px;
+}
+@keyframes buzz {
+  0%, 30%, 100% { rotate: 0deg; }
+  5%, 15%, 25%  { rotate: -4deg; }
+  10%, 20%      { rotate: 4deg; }
+}
+
+.text-button {
+  padding: 8px 16px;
+  background: none;
+  border: 0;
+  color: var(--terracotta);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.text-button:hover { text-decoration: underline; }
+
+
+/* 4. ACTIVE PLAN: a bar that empties as the days go by */
+.days {
+  overflow: hidden;
+  height: 12px;
+  margin: 12px 0 8px;
+  background: var(--sage);
+  border-radius: 999px;
+}
+.days div {
+  height: 100%;
+  background: var(--success);
+  border-radius: 999px;
+  transition: width 0.8s ease-out;
+}
+.pay-card .days-text { margin-bottom: 28px; font-size: 14px; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .phone { animation: none; }
+}
+@media (max-width: 900px) {
+  .plan-layout     { grid-template-columns: 1fr; }
+  .ended           { flex-direction: column; align-items: flex-start; }
+  .plan, .pay-card { padding: 28px 24px; }
+}

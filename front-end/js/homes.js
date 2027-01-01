@@ -28,9 +28,6 @@ const homes = [
 
 const homeTypes = ["Apartment", "House", "Self-contained"];
 
-// The ids of the homes this person has saved
-const savedIds = new Set([2, 5]);
-
 
 // Finds the available homes that match a search.
 // An empty area or type means "any". price looks like "1000-2000", or "" for any price.
@@ -52,8 +49,11 @@ function count(number, word) {
   return `${number} ${word}${number === 1 ? "" : "s"}`;
 }
 
+function isSaved(id) {
+  return user.isLoggedIn && user.savedIds.includes(id);
+}
+
 function homeCard(home) {
-  const isSaved = user.isLoggedIn && savedIds.has(home.id);
   const tagColour = home.status === "Available" ? "tag-green" : "tag-terracotta";
 
   return `
@@ -62,7 +62,7 @@ function homeCard(home) {
         <img class="card-photo" src="${home.photo}" alt="">
         <span class="tag ${tagColour}">${home.status}</span>
         <button class="round-button save-button" type="button" data-id="${home.id}"
-                aria-label="Save ${home.title}" aria-pressed="${isSaved}">
+                aria-label="Save ${home.title}" aria-pressed="${isSaved(home.id)}">
           <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>
           </svg>
@@ -96,11 +96,10 @@ document.addEventListener("click", event => {
   }
 
   const id = Number(button.dataset.id);
-  const isSaved = !savedIds.has(id);
-  if (isSaved) savedIds.add(id);
-  else savedIds.delete(id);
+  const savedIds = isSaved(id)
+    ? user.savedIds.filter(savedId => savedId !== id)
+    : [...user.savedIds, id];
 
-  button.setAttribute("aria-pressed", isSaved);
-  user.savedHomes = savedIds.size;
-  drawHeader();                      // updates the number beside "Saved"
+  saveUser({ savedIds });            // also updates the number beside "Saved"
+  button.setAttribute("aria-pressed", isSaved(id));
 });
